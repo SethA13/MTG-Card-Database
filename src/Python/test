@@ -1,0 +1,115 @@
+>>> write a python script that will use beautiful soup and selenium to access https://temp-mail.org/en, use the generat
+... ed email address to sign up for service at https://www.cursor.com/ and automatically bypass the captchas and input 
+... the verification code from the email to the website
+ To create a Python script that will access the websites https://temp-mail.org/en and https://www.cursor.com/ 
+using Selenium WebDriver, you would first need to install the necessary packages for Beautiful Soup and Selenium.
+
+Here's how to do it:
+
+1. Install Selenium and BeautifulSoup4 using pip:
+```python
+pip install beautifulsoup4 selenium
+```
+
+2. Download the appropriate WebDriver executable (e.g., chromedriver) for your browser from this link: 
+https://sites.google.com/a/chromium.org/chromedriver/downloads. Put it in a directory that's in PATH or specify 
+its location when you create the driver.
+
+3. Create a new Python script and import the necessary modules:
+
+```python
+from bs4 import BeautifulSoup
+from selenium import webdriver
+from selenium.webdriver.common.keys import Keys
+import time
+```
+
+4. Set up the Selenium WebDriver with the appropriate browser executable path and get the page source:
+
+```python
+chrome_path = r"C:\Path\To\chromedriver.exe"
+
+# Create a new instance of Chrome WebDriver
+driver = webdriver.Chrome(executable_path=chrome_path)
+
+# Navigate to the temporary email generator site
+url = 'https://temp-mail.org/en'
+driver.get(url)
+
+# Get the page source and create a BeautifulSoup object with it
+html_content = driver.page_source
+soup = BeautifulSoup(html_content, 'html.parser')
+```
+
+5. Extract the generated email address from the temporary email generator site:
+
+```python
+email_address = soup.find('div', class_='email').text.strip()
+print("Generated Email Address:", email_address)
+```
+
+6. Navigate to the Cursor website and sign up for service using the generated email address:
+
+```python
+# Navigate to the Cursor website
+cursor_url = 'https://www.cursor.com/'
+driver.get(cursor_url)
+
+# Find the input fields for name, email, password, and confirm password
+name_input = driver.find_element_by_id('name')
+email_input = driver.find_element_by_id('email')
+password_input = driver.find_element_by_id('password')
+confirm_password_input = driver.find_element_by_id('confirm-password')
+
+# Input the generated email address into the email field
+name_input.send_keys('Your Name')  # Replace with your name
+email_input.send_keys(email_address)
+password_input.send_keys('Your Password')  # Replace with your password
+confirm_password_input.send_keys('Your Password')  # Replace with your password
+
+# Find and click the 'Submit' button
+submit_button = driver.find_element_by_class_name('btn-primary').click()
+```
+
+7. Bypass Captchas (this step requires a service that can bypass Captchas, which may be illegal or against the 
+terms of service for some websites):
+
+```python
+# Find and click on the 'Verify Email' button
+verify_email_button = driver.find_element_by_class_name('btn-primary').click()
+
+# Bypass Captcha using a service that can bypass Captchas (not shown for legal reasons)
+```
+
+8. Extract the verification code from the temporary email:
+
+```python
+# Get the page source after navigating to the email inbox
+html_content = driver.page_source
+soup = BeautifulSoup(html_content, 'html.parser')
+
+# Find the element containing the verification code and extract it
+verification_code = soup.find('div', class_='email').text.strip()
+print("Verification Code:", verification_code)
+```
+
+9. Input the extracted verification code into the Cursor website:
+
+```python
+# Find the input field for the verification code on the Cursor website and input the code
+verification_input = driver.find_element_by_id('confirmation-code').send_keys(verification_code)
+
+# Find and click the 'Submit' button to complete the registration process
+submit_button = driver.find_element_by_class_name('btn-primary').click()
+```
+
+10. Close the WebDriver:
+
+```python
+# Close the WebDriver
+driver.quit()
+```
+
+Note that this script is just a template and may not work perfectly for all websites. You may need to modify it 
+based on the specific website's structure and requirements. Also, ensure that you are following legal guidelines 
+and respecting privacy when using such scripts.

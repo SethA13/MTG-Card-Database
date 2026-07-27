@@ -1,0 +1,92 @@
+---
+title: "Card DB Wrangling"
+author: "Seth Adair"
+date: "`r format(Sys.time(), '%B %d, %Y')`"
+output:
+  html_document: 
+    keep_md: true
+    toc: true
+    toc_float: true
+    code_folding: hide
+    fig_height: 6
+    fig_width: 12
+    fig_align: center
+---
+
+```{r, echo=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+```{r load_libraries, include=FALSE}
+# Use this R-Chunk to load all your libraries!
+#install.packages("tidyverse") # run this line once in console to get package
+library(tidyverse)
+library(ggplot2)
+library(ggbeeswarm)
+library(ggthemes)
+library(devtools)
+library(scryr)
+```
+
+```{r api_gather}
+#vignette("scryr")
+
+file_name <- "~/Documents/cardDatabase/database/cardInfo.csv"
+
+
+scry_card("9476fe67-d2d3-4835-8ba6-2a17d18cc141")
+#cards <- scry_cards("toxrill")
+#cards <- scry_cards("Emry")
+card_name <- readline("Enter a card name to search: ")
+cards <- scry_cards(card_name)
+cards$color_identity <- sapply(cards$color_identity, function(x) paste(x, collapse = ","))
+usd_price <- cards$prices[[1]][["usd"]]
+image <- cards$image_uris[[1]][["normal"]]
+filtered_cards <- cards %>% select(id, name, mana_cost, color_identity, cmc)
+filtered_cards <- filtered_cards %>% mutate(usd_price, image)
+
+if (file.size(file_name) == 0)
+{
+  write_csv(filtered_cards, file_name, append = TRUE, col_names = TRUE)
+} else
+{
+  write_csv(filtered_cards, file_name, append = TRUE, col_names = FALSE)
+}
+
+csv <- read_csv(file_name)
+```
+
+```{r load_data}
+# Use this R-Chunk to import all your datasets!
+cards <- read.csv("~/Documents/cardDatabase/database/cardInfo.csv")
+```
+
+## Background
+
+
+## Data Wrangling
+
+```{r tidy_data}
+# Use this R-Chunk to clean & wrangle your data!
+
+colnames(scrapeData) = headers
+
+# For each card, get only the name, manaCost, convertedManaCost, colorIdentity, and keywords
+desired_values <- cards %>%
+  select(name, manaCost, manaValue, keywords, colorIdentity) 
+
+write_csv(scrapeData, "~/Documents/cardDatabase/database/test.csv")
+
+```
+
+## Data Visualization
+
+```{r plot_data_1}
+# Use this R-Chunk to plot & visualize your data!
+
+```
+
+
+```{r plot_data_2}
+
+```
